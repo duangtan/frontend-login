@@ -26,8 +26,20 @@ export class RegisterComponent {
       next: () => {
         this.router.navigate(['/login']);
       },
-      error: () => {
-        this.errorMessage = 'Username already exists';
+      error: (err) => {
+        if(err.status === 401){
+          this.errorMessage = 'Username already exists';
+        }
+        else if(err.status === 0){
+          this.errorMessage = 'Cannot connect to server';
+        }
+        else if(err.status === 500){
+          this.errorMessage = 'Server error, try again later';
+        }
+        else{
+          this.errorMessage = 'Unexpected error occurred';
+        }
+
       }
     });
   }

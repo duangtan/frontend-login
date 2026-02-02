@@ -26,8 +26,19 @@ export class LoginComponent {
       next: () => {
         this.router.navigate(['/home']);
       },
-      error: () => {
-        this.errorMessage = 'Username or password incorrect';
+      error: (err) => {
+        if(err.status === 401){
+          this.errorMessage = 'Username or password incorrect';
+        }
+        else if(err.status === 0){
+          this.errorMessage = 'Cannot connect to server';
+        }
+        else if(err.status === 500){
+          this.errorMessage = 'Server error, try again later';
+        }
+        else{
+          this.errorMessage = 'Unexpected error occurred';
+        }
       }
     });
   }
